@@ -1,12 +1,10 @@
-# Clasificación Multiclase de Neumonía Pediátrica mediante Radiografías de Tórax utilizando Deep Learning
+# **Clasificación Multiclase de Neumonía Pediátrica mediante Radiografías de Tórax utilizando Deep Learning**
 
----
-
-## Autores
+## **Autores**
 
 - Johan David Diaz Lopez
 - David Ricardo Marquez Luna
-- Cristian David Linero Cantillo
+- Cristian Camilo Linero Cantillo
 
 **Programa:** Ciencia de Datos 
 
@@ -16,7 +14,7 @@
 
 ---
 
-## Abstract
+## **Abstract**
 
 La neumonía pediátrica constituye una de las principales causas de mortalidad infantil a nivel mundial. La diferenciación entre neumonía bacteriana y viral es clínicamente relevante debido a que ambas requieren estrategias terapéuticas distintas. Las radiografías de tórax son una herramienta diagnóstica ampliamente utilizada para la evaluación de esta patología, aunque su interpretación puede depender de la experiencia clínica disponible.
 
@@ -26,7 +24,7 @@ El estudio se orienta a evaluar distintas estrategias de modelado basadas en red
 
 ---
 
-## Keywords
+**Keywords**
 
 Deep Learning, Multiclass Classification, Pediatric Pneumonia, Chest X-Ray Imaging, Medical Image Analysis, Artificial Intelligence in Healthcare
 

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>&lt;no title&gt; &#8212; My sample book</title>
+    <title>Contexto &#8212; My sample book</title>
   
   
   
@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -57,9 +57,12 @@
     <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script>DOCUMENTATION_OPTIONS.pagename = '01_Contexto_e_Introduccion';</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '01_Introduccion';</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Clasificación Multiclase de Neumonía Pediátrica mediante Radiografías de Tórax utilizando Deep Learning" href="intro.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -122,8 +125,6 @@
       
       
       
-        
-      
       <div class="bd-sidebar-primary bd-sidebar">
         
 
@@ -179,7 +180,10 @@
                 </a>
             </li>
         </ul>
-        
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#"><strong>Contexto</strong></a></li>
+</ul>
+
     </div>
 </nav></div>
     </div>
@@ -249,7 +253,7 @@
       
       
       
-      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2F01_Contexto_e_Introduccion.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2F01_Introduccion.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -279,7 +283,7 @@
       
       
       
-      <li><a href="_sources/01_Contexto_e_Introduccion.ipynb" target="_blank"
+      <li><a href="_sources/01_Introduccion.ipynb" target="_blank"
    class="btn btn-sm btn-download-source-button dropdown-item"
    title="Download source file"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -363,7 +367,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1><no title></h1>
+    <h1>Contexto</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -372,9 +376,21 @@ document.write(`
                 <h2> Contents </h2>
             </div>
             <nav aria-label="Page">
-                <ul class="simple visible nav section-nav flex-column">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduccion"><strong>1 Introducción</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#estado-del-arte"><strong>1.1 Estado del Arte</strong></a></li>
 </ul>
-
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#formulacion-del-problema"><strong>2. Formulación del Problema</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#objetivos"><strong>2.1 Objetivos</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#objetivo-general"><strong>2.1.1 Objetivo General</strong></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#objetivos-especificos"><strong>2.1.2 Objetivos Específicos</strong></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#descripcion-del-dataset"><strong>3. Descripción del Dataset</strong></a></li>
+</ul>
             </nav>
         </div>
     </div>
@@ -385,7 +401,85 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  
+  <section class="tex2jax_ignore mathjax_ignore" id="contexto">
+<h1><strong>Contexto</strong><a class="headerlink" href="#contexto" title="Link to this heading">#</a></h1>
+<section id="introduccion">
+<h2><strong>1 Introducción</strong><a class="headerlink" href="#introduccion" title="Link to this heading">#</a></h2>
+<p>La neumonía pediátrica continúa siendo una de las principales causas de morbilidad y mortalidad infantil a nivel mundial. Según organismos internacionales de salud, esta patología representa un problema significativo en países en desarrollo, donde el acceso a diagnóstico oportuno y tratamiento especializado puede ser limitado.</p>
+<p>Desde el punto de vista clínico, la diferenciación entre neumonía bacteriana y neumonía viral es crucial, dado que ambas requieren enfoques terapéuticos distintos. Mientras que la neumonía bacteriana suele requerir tratamiento antibiótico inmediato, la neumonía viral generalmente se maneja mediante tratamiento de soporte. Una clasificación incorrecta puede derivar en uso innecesario de antibióticos o en retrasos en la intervención adecuada.</p>
+<p>Las radiografías de tórax constituyen una herramienta diagnóstica fundamental para la detección y evaluación de esta enfermedad. Sin embargo, la interpretación de estas imágenes puede depender de la experiencia del especialista y de la disponibilidad de recursos médicos.</p>
+<p>En este contexto, los modelos de Deep Learning han demostrado un alto potencial en tareas de análisis automatizado de imágenes médicas, ofreciendo resultados competitivos en diferentes dominios clínicos.</p>
+<section id="estado-del-arte">
+<h3><strong>1.1 Estado del Arte</strong><a class="headerlink" href="#estado-del-arte" title="Link to this heading">#</a></h3>
+<p>En los últimos años, las redes neuronales convolucionales (CNN) han demostrado un desempeño sobresaliente en tareas de clasificación de imágenes médicas, particularmente en el análisis automatizado de radiografías de tórax. El uso de técnicas de aprendizaje transferido ha permitido adaptar arquitecturas previamente entrenadas en grandes conjuntos de datos generales hacia dominios clínicos específicos, reduciendo la necesidad de volúmenes masivos de datos etiquetados.</p>
+<p>El conjunto de datos utilizado en este proyecto fue publicado por Kermany et al. <span id="id1">[<a class="reference internal" href="referencias_bibliograficas.html#id3" title="Daniel Kermany, Kang Zhang, and Michael Goldbaum. Large dataset of labeled optical coherence tomography (oct) and chest x-ray images. Mendeley Data, V3, 2018. doi:10.17632/rscbjbr9sj.3.">KZG18</a>]</span>, y ha sido empleado en investigaciones orientadas a la clasificación automática de patologías mediante imágenes médicas. En el estudio asociado <span id="id2">[<a class="reference internal" href="referencias_bibliograficas.html#id2" title="Daniel S. Kermany, Michael Goldbaum, Wenjia Cai, and others. Identifying medical diagnoses and treatable diseases by image-based deep learning. Cell, 172(5):1122–1131, 2018. doi:10.1016/j.cell.2018.02.010.">KGC+18</a>]</span>, los autores aplicaron técnicas de aprendizaje profundo para clasificar imágenes de tomografía de coherencia óptica (OCT) y radiografías de tórax pediátricas, reportando métricas elevadas de desempeño.</p>
+<p>En el caso específico de las radiografías de tórax, el problema fue abordado principalmente bajo esquemas de clasificación binaria, distinguiendo entre presencia y ausencia de neumonía, así como entre neumonía bacteriana y viral en análisis separados. Este enfoque simplifica el escenario de decisión, permitiendo evaluar el rendimiento del modelo en tareas de discriminación más acotadas.</p>
+<p>No obstante, desde una perspectiva clínica y metodológica, el abordaje multiclase directo donde el modelo debe discriminar simultáneamente entre imágenes normales, neumonía bacteriana y neumonía viral representa un escenario más exigente. Este planteamiento obliga al modelo a aprender fronteras de decisión más complejas y a capturar patrones visuales sutiles que pueden solaparse entre distintas categorías.</p>
+<p>En este contexto, el presente proyecto se orienta a estudiar el comportamiento de modelos de Deep Learning bajo un esquema de clasificación multiclase directa, evaluando métricas robustas y analizando el impacto de distintas estrategias de modelado en el desempeño final.</p>
+</section>
+</section>
+<section id="formulacion-del-problema">
+<h2><strong>2. Formulación del Problema</strong><a class="headerlink" href="#formulacion-del-problema" title="Link to this heading">#</a></h2>
+<p>Sea un conjunto de imágenes de radiografías de tórax pediátricas:</p>
+<div class="math notranslate nohighlight">
+\[
+X = \{x_1, x_2, \dots, x_n\}
+\]</div>
+<p>donde cada imagen <span class="math notranslate nohighlight">\(x_i\)</span> pertenece a una de las siguientes clases:</p>
+<div class="math notranslate nohighlight">
+\[
+Y \in \{\text{Normal}, \text{Neumonía Bacteriana}, \text{Neumonía Viral}\}
+\]</div>
+<p>El objetivo es aprender una función de clasificación:</p>
+<div class="math notranslate nohighlight">
+\[
+f: X \rightarrow Y
+\]</div>
+<p>capaz de asignar correctamente a cada imagen su categoría correspondiente, minimizando el error de clasificación y maximizando métricas de desempeño multiclase como exactitud, precisión, recall y F1-score.</p>
+<p>Desde una perspectiva probabilística, el modelo busca estimar:</p>
+<div class="math notranslate nohighlight">
+\[
+P(Y \mid X)
+\]</div>
+<p>de manera que pueda discriminar entre patrones radiográficos normales, bacterianos y virales.</p>
+<p>El reto principal radica en la similitud visual que puede existir entre neumonía bacteriana y viral, así como en la variabilidad inherente a las imágenes médicas.</p>
+<section id="objetivos">
+<h3><strong>2.1 Objetivos</strong><a class="headerlink" href="#objetivos" title="Link to this heading">#</a></h3>
+<section id="objetivo-general">
+<h4><strong>2.1.1 Objetivo General</strong><a class="headerlink" href="#objetivo-general" title="Link to this heading">#</a></h4>
+<p>Desarrollar y evaluar modelos de Deep Learning para la clasificación multiclase de neumonía pediátrica utilizando radiografías de tórax.</p>
+</section>
+<section id="objetivos-especificos">
+<h4><strong>2.1.2 Objetivos Específicos</strong><a class="headerlink" href="#objetivos-especificos" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Analizar las características del conjunto de datos mediante técnicas de exploración y visualización.</p></li>
+<li><p>Implementar un modelo base de clasificación multiclase.</p></li>
+<li><p>Evaluar el desempeño utilizando métricas robustas para escenarios multiclase.</p></li>
+<li><p>Explorar distintas estrategias de modelado para mejorar el rendimiento.</p></li>
+<li><p>Analizar la interpretabilidad del modelo mediante técnicas de visualización de activaciones.</p></li>
+</ul>
+</section>
+</section>
+</section>
+<section id="descripcion-del-dataset">
+<h2><strong>3. Descripción del Dataset</strong><a class="headerlink" href="#descripcion-del-dataset" title="Link to this heading">#</a></h2>
+<p>El conjunto de datos empleado corresponde a una colección de radiografías de tórax pediátricas etiquetadas en tres categorías: imágenes normales, neumonía bacteriana y neumonía viral. Las imágenes se encuentran organizadas en particiones de entrenamiento y prueba previamente definidas.</p>
+<p>La partición de entrenamiento contiene un total de 5232 imágenes distribuidas de la siguiente manera:</p>
+<ul class="simple">
+<li><p>Neumonía Bacteriana: 2538 imágenes</p></li>
+<li><p>Normal: 1349 imágenes</p></li>
+<li><p>Neumonía Viral: 1345 imágenes</p></li>
+</ul>
+<p>La partición de prueba contiene 624 imágenes distribuidas en:</p>
+<ul class="simple">
+<li><p>Neumonía Bacteriana: 242 imágenes</p></li>
+<li><p>Normal: 234 imágenes</p></li>
+<li><p>Neumonía Viral: 148 imágenes</p></li>
+</ul>
+<p>En términos globales, el dataset presenta un desbalance moderado entre clases, siendo la categoría de neumonía bacteriana la más representada. Esta característica será analizada con mayor detalle en la sección de Análisis Exploratorio de Datos (EDA), dado que puede influir en el comportamiento de los modelos de clasificación.</p>
+</section>
+</section>
+
     <script type="text/x-thebe-config">
     {
         requestKernel: true,
@@ -416,6 +510,15 @@ document.write(`
                 <footer class="prev-next-footer d-print-none">
                   
 <div class="prev-next-area">
+    <a class="left-prev"
+       href="intro.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><strong>Clasificación Multiclase de Neumonía Pediátrica mediante Radiografías de Tórax utilizando Deep Learning</strong></p>
+      </div>
+    </a>
 </div>
                 </footer>
               
@@ -431,9 +534,21 @@ document.write(`
     <i class="fa-solid fa-list"></i> Contents
   </div>
   <nav class="bd-toc-nav page-toc">
-    <ul class="simple visible nav section-nav flex-column">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduccion"><strong>1 Introducción</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#estado-del-arte"><strong>1.1 Estado del Arte</strong></a></li>
 </ul>
-
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#formulacion-del-problema"><strong>2. Formulación del Problema</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#objetivos"><strong>2.1 Objetivos</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#objetivo-general"><strong>2.1.1 Objetivo General</strong></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#objetivos-especificos"><strong>2.1.2 Objetivos Específicos</strong></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#descripcion-del-dataset"><strong>3. Descripción del Dataset</strong></a></li>
+</ul>
   </nav></div>
 
 </div></div>

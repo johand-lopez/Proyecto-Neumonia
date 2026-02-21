@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -57,9 +57,12 @@
     <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'intro';</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Contexto" href="01_Introduccion.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
@@ -179,7 +182,10 @@
                 </a>
             </li>
         </ul>
-        
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01_Introduccion.html"><strong>Contexto</strong></a></li>
+</ul>
+
     </div>
 </nav></div>
     </div>
@@ -373,9 +379,8 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#autores">Autores</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#abstract">Abstract</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#keywords">Keywords</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#autores"><strong>Autores</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#abstract"><strong>Abstract</strong></a></li>
 </ul>
             </nav>
         </div>
@@ -388,14 +393,13 @@ document.write(`
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="clasificacion-multiclase-de-neumonia-pediatrica-mediante-radiografias-de-torax-utilizando-deep-learning">
-<h1>Clasificación Multiclase de Neumonía Pediátrica mediante Radiografías de Tórax utilizando Deep Learning<a class="headerlink" href="#clasificacion-multiclase-de-neumonia-pediatrica-mediante-radiografias-de-torax-utilizando-deep-learning" title="Link to this heading">#</a></h1>
-<hr class="docutils" />
+<h1><strong>Clasificación Multiclase de Neumonía Pediátrica mediante Radiografías de Tórax utilizando Deep Learning</strong><a class="headerlink" href="#clasificacion-multiclase-de-neumonia-pediatrica-mediante-radiografias-de-torax-utilizando-deep-learning" title="Link to this heading">#</a></h1>
 <section id="autores">
-<h2>Autores<a class="headerlink" href="#autores" title="Link to this heading">#</a></h2>
+<h2><strong>Autores</strong><a class="headerlink" href="#autores" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>Johan David Diaz Lopez</p></li>
 <li><p>David Ricardo Marquez Luna</p></li>
-<li><p>Cristian David Linero Cantillo</p></li>
+<li><p>Cristian Camilo Linero Cantillo</p></li>
 </ul>
 <p><strong>Programa:</strong> Ciencia de Datos</p>
 <p><strong>Universidad:</strong> Universidad del Norte</p>
@@ -403,16 +407,17 @@ document.write(`
 </section>
 <hr class="docutils" />
 <section id="abstract">
-<h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">#</a></h2>
+<h2><strong>Abstract</strong><a class="headerlink" href="#abstract" title="Link to this heading">#</a></h2>
 <p>La neumonía pediátrica constituye una de las principales causas de mortalidad infantil a nivel mundial. La diferenciación entre neumonía bacteriana y viral es clínicamente relevante debido a que ambas requieren estrategias terapéuticas distintas. Las radiografías de tórax son una herramienta diagnóstica ampliamente utilizada para la evaluación de esta patología, aunque su interpretación puede depender de la experiencia clínica disponible.</p>
 <p>Los avances en <strong>Deep Learning</strong> han demostrado un alto potencial en el análisis automatizado de imágenes médicas. Sin embargo, gran parte de los enfoques existentes se han centrado en esquemas de clasificación binaria. En este trabajo se plantea el abordaje del problema como una tarea de clasificación multiclase directa, distinguiendo entre radiografías normales, neumonía bacteriana y neumonía viral.</p>
 <p>El estudio se orienta a evaluar distintas estrategias de modelado basadas en redes neuronales profundas, analizar métricas de desempeño multiclase y explorar métodos de interpretabilidad que permitan comprender el comportamiento del modelo en un contexto clínicamente relevante.</p>
-</section>
 <hr class="docutils" />
-<section id="keywords">
-<h2>Keywords<a class="headerlink" href="#keywords" title="Link to this heading">#</a></h2>
+<p><strong>Keywords</strong></p>
 <p>Deep Learning, Multiclass Classification, Pediatric Pneumonia, Chest X-Ray Imaging, Medical Image Analysis, Artificial Intelligence in Healthcare</p>
 <div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="01_Introduccion.html"><strong>Contexto</strong></a></li>
+</ul>
 </div>
 </section>
 </section>
@@ -447,6 +452,15 @@ document.write(`
                 <footer class="prev-next-footer d-print-none">
                   
 <div class="prev-next-area">
+    <a class="right-next"
+       href="01_Introduccion.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><strong>Contexto</strong></p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
 </div>
                 </footer>
               
@@ -463,9 +477,8 @@ document.write(`
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#autores">Autores</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#abstract">Abstract</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#keywords">Keywords</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#autores"><strong>Autores</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#abstract"><strong>Abstract</strong></a></li>
 </ul>
   </nav></div>
 
