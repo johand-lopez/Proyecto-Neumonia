@@ -1,0 +1,1264 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>2. Analisis exploratorio de datos &#8212; My sample book</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'eda';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Contexto" href="01_Introduccion.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/Logo.png" class="logo__image only-light" alt="My sample book - Home"/>
+    <script>document.write(`<img src="_static/Logo.png" class="logo__image only-dark" alt="My sample book - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Clasificación Multiclase de Neumonía Pediátrica mediante Radiografías de Tórax utilizando Deep Learning
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01_Introduccion.html"><strong>Contexto</strong></a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#"><strong>2. Analisis exploratorio de datos</strong></a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Feda.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/eda.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>2. Analisis exploratorio de datos</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verificacion-estructural-de-las-imagenes">2.1 Verificación estructural de las imágenes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#observaciones">Observaciones</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#distribucion-de-clases-en-los-conjuntos-train-y-test">2.2 Distribución de clases en los conjuntos Train y Test</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Observaciones</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizacion-comparativa-de-imagenes-por-clase-train">2.3 Visualización comparativa de imágenes por clase (Train)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-de-dimensiones-de-las-imagenes-train">2.4 Análisis de dimensiones de las imágenes (Train)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-de-resultados">Interpretación de resultados</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#variabilidad-en-la-altura-alto">Variabilidad en la altura (Alto)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#variabilidad-en-el-ancho-ancho">Variabilidad en el ancho (Ancho)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#numero-de-tamanos-unicos">Número de tamaños únicos</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#distribucion-de-dimensiones-por-clase">2.5 Distribución de dimensiones por clase</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-de-la-distribucion-de-dimensiones-por-clase">Interpretación de la distribución de dimensiones por clase</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#altura">Altura</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ancho">Ancho</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#conclusion">Conclusión</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-de-intensidad-de-pixeles">2.6 Análisis de intensidad de píxeles</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-de-la-intensidad-media-global">Interpretación de la intensidad media global</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#distribucion-de-intensidad-media-por-clase">2.7 Distribución de intensidad media por clase</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-de-la-distribucion-de-intensidad-media-por-clase">Interpretación de la distribución de intensidad media por clase</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="analisis-exploratorio-de-datos">
+<h1><strong>2. Analisis exploratorio de datos</strong><a class="headerlink" href="#analisis-exploratorio-de-datos" title="Link to this heading">#</a></h1>
+<section id="verificacion-estructural-de-las-imagenes">
+<h2>2.1 Verificación estructural de las imágenes<a class="headerlink" href="#verificacion-estructural-de-las-imagenes" title="Link to this heading">#</a></h2>
+<p>Antes de realizar cualquier análisis exploratorio detallado, es necesario verificar las características estructurales básicas de las imágenes del conjunto de datos.</p>
+<p>En particular, se evaluará:</p>
+<ul class="simple">
+<li><p>Dimensiones de las imágenes.</p></li>
+<li><p>Número de canales.</p></li>
+<li><p>Naturaleza del formato (RGB real o escala de grises replicada).</p></li>
+</ul>
+<p>Esta verificación es importante ya que influye directamente en el tipo de análisis estadístico que puede realizarse sobre los valores de intensidad y en las decisiones posteriores de preprocesamiento.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">train_path</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;C:\Users\johan\OneDrive - Universidad del Norte\Escritorio\Deep Learning\Proyecto Neumonia\Datos\CellData\chest_xray\train&quot;</span>
+
+<span class="n">sample_image_path</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="c1"># Buscar dentro de subcarpetas</span>
+<span class="k">for</span> <span class="n">class_folder</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">train_path</span><span class="p">):</span>
+    <span class="n">class_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">train_path</span><span class="p">,</span> <span class="n">class_folder</span><span class="p">)</span>
+    
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">class_path</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">file</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">class_path</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">file</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">endswith</span><span class="p">((</span><span class="s1">&#39;.png&#39;</span><span class="p">,</span> <span class="s1">&#39;.jpg&#39;</span><span class="p">,</span> <span class="s1">&#39;.jpeg&#39;</span><span class="p">)):</span>
+                <span class="n">sample_image_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">class_path</span><span class="p">,</span> <span class="n">file</span><span class="p">)</span>
+                <span class="k">break</span>
+    <span class="k">if</span> <span class="n">sample_image_path</span><span class="p">:</span>
+        <span class="k">break</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Imagen seleccionada:&quot;</span><span class="p">,</span> <span class="n">sample_image_path</span><span class="p">)</span>
+
+<span class="c1"># Cargar imagen</span>
+<span class="n">image</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="n">sample_image_path</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Shape de la imagen:&quot;</span><span class="p">,</span> <span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Número de dimensiones:&quot;</span><span class="p">,</span> <span class="n">image</span><span class="o">.</span><span class="n">ndim</span><span class="p">)</span>
+
+<span class="c1"># Verificar si los canales son iguales</span>
+<span class="k">if</span> <span class="n">image</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">3</span> <span class="ow">and</span> <span class="n">image</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+    <span class="n">ch1</span> <span class="o">=</span> <span class="n">image</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="n">ch2</span> <span class="o">=</span> <span class="n">image</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="n">ch3</span> <span class="o">=</span> <span class="n">image</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">2</span><span class="p">]</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Canal 1 == Canal 2:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">ch1</span><span class="p">,</span> <span class="n">ch2</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Canal 2 == Canal 3:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">ch2</span><span class="p">,</span> <span class="n">ch3</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Canal 1 == Canal 3:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array_equal</span><span class="p">(</span><span class="n">ch1</span><span class="p">,</span> <span class="n">ch3</span><span class="p">))</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;La imagen es grayscale (un solo canal)&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Imagen seleccionada: C:\Users\johan\OneDrive - Universidad del Norte\Escritorio\Deep Learning\Proyecto Neumonia\Datos\CellData\chest_xray\train\BACTERIA\BACTERIA-1008087-0001.jpeg
+Shape de la imagen: (1032, 1152, 3)
+Número de dimensiones: 3
+Canal 1 == Canal 2: True
+Canal 2 == Canal 3: True
+Canal 1 == Canal 3: True
+</pre></div>
+</div>
+</div>
+</div>
+<section id="observaciones">
+<h3>Observaciones<a class="headerlink" href="#observaciones" title="Link to this heading">#</a></h3>
+<p>Analizamos la estructura dimensional de las imágenes con el objetivo de determinar la naturaleza de los canales de color. Aunque las imágenes presentan una forma (1032, 1152, 3), lo que inicialmente sugiere un formato RGB, verificamos que los tres canales contienen valores idénticos en todos los píxeles.</p>
+<p>Este resultado indica que el conjunto de datos corresponde a imágenes en escala de grises replicadas en tres canales, es decir, no existe información cromática diferenciada entre R, G y B. En consecuencia, la variabilidad visual del dataset está determinada exclusivamente por la intensidad luminosa y no por componentes de color.</p>
+<p>Desde una perspectiva metodológica, este hallazgo es relevante porque nos permite simplificar el análisis exploratorio y las etapas posteriores de preprocesamiento, trabajando sobre un único canal representativo sin pérdida de información. Además, confirma la coherencia del dataset con la naturaleza típica de las radiografías de tórax, las cuales son inherentemente monocromáticas.</p>
+</section>
+</section>
+<section id="distribucion-de-clases-en-los-conjuntos-train-y-test">
+<h2>2.2 Distribución de clases en los conjuntos Train y Test<a class="headerlink" href="#distribucion-de-clases-en-los-conjuntos-train-y-test" title="Link to this heading">#</a></h2>
+<p>Con el fin de comprender la estructura general del conjunto de datos, analizamos la distribución de imágenes por clase en los subconjuntos de entrenamiento (train) y prueba (test).</p>
+<p>Este análisis es fundamental porque:</p>
+<ul class="simple">
+<li><p>Nos permite identificar posibles desbalances entre categorías.</p></li>
+<li><p>Facilita la evaluación de la coherencia entre ambos subconjuntos.</p></li>
+<li><p>Proporciona un punto de partida para interpretar posteriormente el comportamiento de los modelos de clasificación.</p></li>
+</ul>
+<p>Dado que el dataset fue publicado con una partición previamente definida, respetamos dicha separación para mantener consistencia metodológica con estudios previos.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">base_path</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;C:\Users\johan\OneDrive - Universidad del Norte\Escritorio\Deep Learning\Proyecto Neumonia\Datos\CellData\chest_xray&quot;</span>
+
+<span class="n">train_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base_path</span><span class="p">,</span> <span class="s2">&quot;train&quot;</span><span class="p">)</span>
+<span class="n">test_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">base_path</span><span class="p">,</span> <span class="s2">&quot;test&quot;</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">contar_imagenes</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+    <span class="n">conteo</span> <span class="o">=</span> <span class="p">{}</span>
+    
+    <span class="k">for</span> <span class="n">clase</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+        <span class="n">clase_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">clase</span><span class="p">)</span>
+        
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">clase_path</span><span class="p">):</span>
+            <span class="n">num_imagenes</span> <span class="o">=</span> <span class="nb">len</span><span class="p">([</span>
+                <span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">clase_path</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">endswith</span><span class="p">((</span><span class="s1">&#39;.png&#39;</span><span class="p">,</span> <span class="s1">&#39;.jpg&#39;</span><span class="p">,</span> <span class="s1">&#39;.jpeg&#39;</span><span class="p">))</span>
+            <span class="p">])</span>
+            
+            <span class="n">conteo</span><span class="p">[</span><span class="n">clase</span><span class="p">]</span> <span class="o">=</span> <span class="n">num_imagenes</span>
+    
+    <span class="k">return</span> <span class="n">conteo</span>
+
+<span class="n">train_counts</span> <span class="o">=</span> <span class="n">contar_imagenes</span><span class="p">(</span><span class="n">train_path</span><span class="p">)</span>
+<span class="n">test_counts</span> <span class="o">=</span> <span class="n">contar_imagenes</span><span class="p">(</span><span class="n">test_path</span><span class="p">)</span>
+
+<span class="n">df_train</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">train_counts</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Clase&quot;</span><span class="p">,</span> <span class="s2">&quot;Cantidad_Train&quot;</span><span class="p">])</span>
+<span class="n">df_test</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">test_counts</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Clase&quot;</span><span class="p">,</span> <span class="s2">&quot;Cantidad_Test&quot;</span><span class="p">])</span>
+
+<span class="n">df_counts</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">df_train</span><span class="p">,</span> <span class="n">df_test</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="s2">&quot;Clase&quot;</span><span class="p">)</span>
+
+<span class="n">df_counts</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Clase</th>
+      <th>Cantidad_Train</th>
+      <th>Cantidad_Test</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>BACTERIA</td>
+      <td>2538</td>
+      <td>242</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>NORMAL</td>
+      <td>1349</td>
+      <td>234</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>VIRUS</td>
+      <td>1345</td>
+      <td>148</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+
+<span class="c1"># Calcular porcentajes</span>
+<span class="n">total_train</span> <span class="o">=</span> <span class="n">df_counts</span><span class="p">[</span><span class="s2">&quot;Cantidad_Train&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="n">total_test</span> <span class="o">=</span> <span class="n">df_counts</span><span class="p">[</span><span class="s2">&quot;Cantidad_Test&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+
+<span class="n">df_plot</span> <span class="o">=</span> <span class="n">df_counts</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">df_plot</span><span class="p">[</span><span class="s2">&quot;Porcentaje_Train&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_plot</span><span class="p">[</span><span class="s2">&quot;Cantidad_Train&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="n">total_train</span> <span class="o">*</span> <span class="mi">100</span>
+<span class="n">df_plot</span><span class="p">[</span><span class="s2">&quot;Porcentaje_Test&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_plot</span><span class="p">[</span><span class="s2">&quot;Cantidad_Test&quot;</span><span class="p">]</span> <span class="o">/</span> <span class="n">total_test</span> <span class="o">*</span> <span class="mi">100</span>
+
+<span class="n">df_melted</span> <span class="o">=</span> <span class="n">df_plot</span><span class="o">.</span><span class="n">melt</span><span class="p">(</span>
+    <span class="n">id_vars</span><span class="o">=</span><span class="s2">&quot;Clase&quot;</span><span class="p">,</span>
+    <span class="n">value_vars</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Porcentaje_Train&quot;</span><span class="p">,</span> <span class="s2">&quot;Porcentaje_Test&quot;</span><span class="p">],</span>
+    <span class="n">var_name</span><span class="o">=</span><span class="s2">&quot;Conjunto&quot;</span><span class="p">,</span>
+    <span class="n">value_name</span><span class="o">=</span><span class="s2">&quot;Porcentaje&quot;</span>
+<span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">5</span><span class="p">))</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">barplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df_melted</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">&quot;Clase&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;Porcentaje&quot;</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s2">&quot;Conjunto&quot;</span><span class="p">)</span>
+
+<span class="c1"># Agregar etiquetas de porcentaje encima de las barras</span>
+<span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">ax</span><span class="o">.</span><span class="n">patches</span><span class="p">:</span>
+    <span class="n">height</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">get_height</span><span class="p">()</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">height</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%&quot;</span><span class="p">,</span> 
+                <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">get_x</span><span class="p">()</span> <span class="o">+</span> <span class="n">p</span><span class="o">.</span><span class="n">get_width</span><span class="p">()</span> <span class="o">/</span> <span class="mf">2.</span><span class="p">,</span> <span class="n">height</span><span class="p">),</span>
+                <span class="n">ha</span><span class="o">=</span><span class="s1">&#39;center&#39;</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s1">&#39;bottom&#39;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Distribución porcentual de clases en Train y Test&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Porcentaje (%)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Clase&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/89b4c3e6a4208b910e9f8863d8f6f9e28aca89fc3e857c898eaae118ee2fe103.png" src="_images/89b4c3e6a4208b910e9f8863d8f6f9e28aca89fc3e857c898eaae118ee2fe103.png" />
+</div>
+</div>
+<section id="id1">
+<h3>Observaciones<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<p>En el conjunto de entrenamiento (train), observamos un total de 5,232 imágenes distribuidas de la siguiente manera: 2,538 correspondientes a neumonía bacteriana, 1,349 a casos normales y 1,345 a neumonía viral. Esto representa aproximadamente un 48.5% para la clase bacteriana, mientras que las clases normal y viral presentan proporciones similares, cercanas al 26%.</p>
+<p>En el conjunto de prueba (test), compuesto por 624 imágenes, la distribución mantiene una estructura comparable aunque con ligeras variaciones porcentuales: la clase bacteriana representa aproximadamente el 38.8%, la clase normal el 37.5% y la clase viral el 23.7%.</p>
+<p>Estos resultados indican la presencia de un desbalance moderado en el conjunto de entrenamiento, donde la categoría de neumonía bacteriana constituye la clase mayoritaria. Si bien el conjunto de prueba presenta una distribución más equilibrada entre las clases bacteriana y normal, la categoría viral continúa siendo la menos representada.</p>
+</section>
+</section>
+<section id="visualizacion-comparativa-de-imagenes-por-clase-train">
+<h2>2.3 Visualización comparativa de imágenes por clase (Train)<a class="headerlink" href="#visualizacion-comparativa-de-imagenes-por-clase-train" title="Link to this heading">#</a></h2>
+<p>Con el propósito de comprender visualmente las características distintivas entre las categorías del conjunto de entrenamiento, realizamos una inspección cualitativa de imágenes pertenecientes a cada clase.</p>
+<p>Este análisis permite:</p>
+<ul class="simple">
+<li><p>Identificar posibles patrones radiográficos característicos.</p></li>
+<li><p>Evaluar similitudes y diferencias visuales entre neumonía bacteriana y viral.</p></li>
+<li><p>Detectar variabilidad intra-clase.</p></li>
+<li><p>Anticipar posibles dificultades del problema multiclase.</p></li>
+</ul>
+<p>Dado que el modelo será entrenado únicamente con el conjunto de entrenamiento, esta exploración se realiza exclusivamente sobre dicho subconjunto.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Fijamos semilla para reproducibilidad</span>
+<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+
+<span class="c1"># Detectar automáticamente las clases desde la carpeta</span>
+<span class="n">classes</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">train_path</span><span class="p">)</span> 
+           <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">train_path</span><span class="p">,</span> <span class="n">c</span><span class="p">))]</span>
+
+<span class="k">for</span> <span class="n">clase</span> <span class="ow">in</span> <span class="n">classes</span><span class="p">:</span>
+    
+    <span class="n">class_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">train_path</span><span class="p">,</span> <span class="n">clase</span><span class="p">)</span>
+    <span class="n">images</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">class_path</span><span class="p">)</span> 
+              <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">endswith</span><span class="p">((</span><span class="s1">&#39;.png&#39;</span><span class="p">,</span> <span class="s1">&#39;.jpg&#39;</span><span class="p">,</span> <span class="s1">&#39;.jpeg&#39;</span><span class="p">))]</span>
+    
+    <span class="n">selected_images</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">images</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+    
+    <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+    
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">img_name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">selected_images</span><span class="p">):</span>
+        
+        <span class="n">img_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">class_path</span><span class="p">,</span> <span class="n">img_name</span><span class="p">)</span>
+        
+        <span class="k">with</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">img_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">image</span><span class="p">:</span>
+            <span class="n">image_np</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+        
+        <span class="k">if</span> <span class="n">image_np</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="n">gray</span> <span class="o">=</span> <span class="n">image_np</span><span class="p">[:,</span> <span class="p">:,</span> <span class="mi">0</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">gray</span> <span class="o">=</span> <span class="n">image_np</span>
+        
+        <span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">gray</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">&#39;gray&#39;</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">&quot;off&quot;</span><span class="p">)</span>
+    
+    <span class="n">plt</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Clase: </span><span class="si">{</span><span class="n">clase</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/5f3daffb69c22fc29f96072b938ba72348a14db372ffd80fa2cb7feb35e54b3b.png" src="_images/5f3daffb69c22fc29f96072b938ba72348a14db372ffd80fa2cb7feb35e54b3b.png" />
+<img alt="_images/602aa1333ecb65feb80ca245c6409c04d301b4071f67b2b7f47b0917ec7f88f1.png" src="_images/602aa1333ecb65feb80ca245c6409c04d301b4071f67b2b7f47b0917ec7f88f1.png" />
+<img alt="_images/bc38e2f872e842ba727bd96942b53c323a58aaa4a1d862116e032327f8a9485d.png" src="_images/bc38e2f872e842ba727bd96942b53c323a58aaa4a1d862116e032327f8a9485d.png" />
+</div>
+</div>
+</section>
+<section id="analisis-de-dimensiones-de-las-imagenes-train">
+<h2>2.4 Análisis de dimensiones de las imágenes (Train)<a class="headerlink" href="#analisis-de-dimensiones-de-las-imagenes-train" title="Link to this heading">#</a></h2>
+<p>Con el fin de caracterizar estructuralmente el conjunto de entrenamiento, analizamos las dimensiones espaciales de las imágenes, específicamente su altura y ancho en píxeles.</p>
+<p>Este análisis es relevante porque:</p>
+<ul class="simple">
+<li><p>Permite identificar la existencia de variabilidad en el tamaño de las imágenes.</p></li>
+<li><p>Facilita la planificación de estrategias de redimensionamiento para el entrenamiento del modelo.</p></li>
+<li><p>Ayuda a detectar posibles inconsistencias estructurales dentro del dataset.</p></li>
+</ul>
+<p>Dado que el modelo será entrenado únicamente con el conjunto de entrenamiento, este análisis se realiza exclusivamente sobre dicho subconjunto.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dimensiones</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="k">for</span> <span class="n">clase</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">train_path</span><span class="p">):</span>
+    <span class="n">class_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">train_path</span><span class="p">,</span> <span class="n">clase</span><span class="p">)</span>
+    
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">class_path</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">file</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">class_path</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">file</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">endswith</span><span class="p">((</span><span class="s1">&#39;.png&#39;</span><span class="p">,</span> <span class="s1">&#39;.jpg&#39;</span><span class="p">,</span> <span class="s1">&#39;.jpeg&#39;</span><span class="p">)):</span>
+                
+                <span class="n">img_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">class_path</span><span class="p">,</span> <span class="n">file</span><span class="p">)</span>
+                
+                <span class="c1"># Abrimos solo para obtener dimensiones (sin convertir a array)</span>
+                <span class="k">with</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">img_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">img</span><span class="p">:</span>
+                    <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">size</span>
+                
+                <span class="n">dimensiones</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+                    <span class="s2">&quot;Clase&quot;</span><span class="p">:</span> <span class="n">clase</span><span class="p">,</span>
+                    <span class="s2">&quot;Alto&quot;</span><span class="p">:</span> <span class="n">height</span><span class="p">,</span>
+                    <span class="s2">&quot;Ancho&quot;</span><span class="p">:</span> <span class="n">width</span>
+                <span class="p">})</span>
+
+<span class="n">df_dim</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">dimensiones</span><span class="p">)</span>
+
+<span class="n">df_dim</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Clase</th>
+      <th>Alto</th>
+      <th>Ancho</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>BACTERIA</td>
+      <td>1032</td>
+      <td>1152</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>BACTERIA</td>
+      <td>808</td>
+      <td>1096</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>BACTERIA</td>
+      <td>696</td>
+      <td>1056</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>BACTERIA</td>
+      <td>592</td>
+      <td>885</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>BACTERIA</td>
+      <td>616</td>
+      <td>848</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_dim</span><span class="o">.</span><span class="n">shape</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>(5232, 3)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_dim</span><span class="p">[[</span><span class="s2">&quot;Alto&quot;</span><span class="p">,</span> <span class="s2">&quot;Ancho&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Alto</th>
+      <th>Ancho</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>count</th>
+      <td>5232.000000</td>
+      <td>5232.000000</td>
+    </tr>
+    <tr>
+      <th>mean</th>
+      <td>968.181384</td>
+      <td>1320.695336</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>378.542729</td>
+      <td>355.024600</td>
+    </tr>
+    <tr>
+      <th>min</th>
+      <td>127.000000</td>
+      <td>384.000000</td>
+    </tr>
+    <tr>
+      <th>25%</th>
+      <td>688.000000</td>
+      <td>1056.000000</td>
+    </tr>
+    <tr>
+      <th>50%</th>
+      <td>888.000000</td>
+      <td>1284.000000</td>
+    </tr>
+    <tr>
+      <th>75%</th>
+      <td>1187.750000</td>
+      <td>1552.000000</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>2663.000000</td>
+      <td>2916.000000</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_dim</span><span class="p">[[</span><span class="s2">&quot;Alto&quot;</span><span class="p">,</span> <span class="s2">&quot;Ancho&quot;</span><span class="p">]]</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>4376
+</pre></div>
+</div>
+</div>
+</div>
+<section id="interpretacion-de-resultados">
+<h3>Interpretación de resultados<a class="headerlink" href="#interpretacion-de-resultados" title="Link to this heading">#</a></h3>
+<p>El conjunto de entrenamiento está compuesto por 5232 imágenes, lo cual confirma que la extracción de dimensiones se realizó de manera completa y consistente con el total previamente identificado.</p>
+<section id="variabilidad-en-la-altura-alto">
+<h4>Variabilidad en la altura (Alto)<a class="headerlink" href="#variabilidad-en-la-altura-alto" title="Link to this heading">#</a></h4>
+<p>La variable “Alto” presenta una media de 968 píxeles y una desviación estándar de 378 píxeles. El valor mínimo observado es de 127 píxeles, mientras que el máximo alcanza 2663 píxeles.</p>
+<p>La amplitud entre el mínimo y el máximo evidencia una variabilidad considerable en la dimensión vertical de las imágenes. La desviación estándar relativamente elevada indica que las alturas no se concentran alrededor de un único valor dominante, sino que presentan dispersión significativa.</p>
+<p>El rango intercuartílico (Q1 = 688, Q3 = 1187.75) muestra que el 50% central de las imágenes también presenta una distribución amplia, lo que confirma la heterogeneidad estructural en esta dimensión.</p>
+</section>
+<section id="variabilidad-en-el-ancho-ancho">
+<h4>Variabilidad en el ancho (Ancho)<a class="headerlink" href="#variabilidad-en-el-ancho-ancho" title="Link to this heading">#</a></h4>
+<p>En cuanto al ancho, la media es de 1320 píxeles y la desviación estándar es de 355 píxeles. El valor mínimo es de 384 píxeles y el máximo alcanza 2916 píxeles.</p>
+<p>Al igual que en la altura, se observa un rango amplio de valores. La mediana (1284 píxeles) es cercana a la media, lo que sugiere ausencia de sesgo extremo; sin embargo, la amplitud total confirma la coexistencia de imágenes significativamente pequeñas y grandes dentro del mismo conjunto.</p>
+</section>
+<section id="numero-de-tamanos-unicos">
+<h4>Número de tamaños únicos<a class="headerlink" href="#numero-de-tamanos-unicos" title="Link to this heading">#</a></h4>
+<p>Se identificaron 4376 combinaciones distintas de dimensiones (Alto, Ancho) sobre un total de 5232 imágenes. Esto implica que aproximadamente el 83.7% de las imágenes presentan dimensiones únicas.</p>
+<p>Este resultado evidencia que el conjunto de datos no cuenta con una estandarización previa en cuanto al tamaño de las imágenes y que la mayoría de las observaciones poseen resoluciones particulares.</p>
+</section>
+</section>
+</section>
+<section id="distribucion-de-dimensiones-por-clase">
+<h2>2.5 Distribución de dimensiones por clase<a class="headerlink" href="#distribucion-de-dimensiones-por-clase" title="Link to this heading">#</a></h2>
+<p>Con el fin de evaluar si existen diferencias estructurales sistemáticas entre las clases, analizamos la distribución de la altura y el ancho de las imágenes de manera estratificada por categoría diagnóstica.</p>
+<p>Este análisis permite identificar posibles sesgos estructurales asociados a una clase específica y evaluar si la variabilidad observada previamente se distribuye de forma homogénea entre las categorías.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df_dim</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">&quot;Clase&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;Alto&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Distribución de Altura por Clase&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df_dim</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">&quot;Clase&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;Ancho&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Distribución de Ancho por Clase&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/89a5cc1f0c3b643ef7c50c0c90ffacfc2d7b8d4f177a8f3a2cebce19fa661c97.png" src="_images/89a5cc1f0c3b643ef7c50c0c90ffacfc2d7b8d4f177a8f3a2cebce19fa661c97.png" />
+</div>
+</div>
+<section id="interpretacion-de-la-distribucion-de-dimensiones-por-clase">
+<h3>Interpretación de la distribución de dimensiones por clase<a class="headerlink" href="#interpretacion-de-la-distribucion-de-dimensiones-por-clase" title="Link to this heading">#</a></h3>
+<p>El análisis estratificado por clase permite observar diferencias estructurales relevantes en las dimensiones de las imágenes.</p>
+<section id="altura">
+<h4>Altura<a class="headerlink" href="#altura" title="Link to this heading">#</a></h4>
+<p>Se observa que la clase NORMAL presenta, en términos generales, mayores valores de altura en comparación con BACTERIA y VIRUS. La mediana de la clase NORMAL es notablemente superior, y su rango intercuartílico también es más amplio, lo que indica mayor variabilidad interna en esta categoría.</p>
+<p>Las clases BACTERIA y VIRUS presentan medianas más bajas y distribuciones relativamente similares entre sí, aunque VIRUS muestra una dispersión ligeramente mayor en los valores superiores.</p>
+<p>Además, en las tres clases se identifican valores atípicos (outliers), lo que confirma la existencia de imágenes considerablemente más grandes o más pequeñas dentro de cada categoría.</p>
+</section>
+<section id="ancho">
+<h4>Ancho<a class="headerlink" href="#ancho" title="Link to this heading">#</a></h4>
+<p>El comportamiento en el ancho sigue un patrón similar al observado en la altura. La clase NORMAL presenta los mayores valores centrales y una mayor dispersión, mientras que BACTERIA muestra valores intermedios y VIRUS se ubica en una posición ligeramente superior a BACTERIA pero inferior a NORMAL.</p>
+<p>La presencia de múltiples valores atípicos en todas las clases sugiere que la variabilidad en resolución no está limitada a una categoría específica, sino que es una característica general del dataset.</p>
+</section>
+<section id="conclusion">
+<h4>Conclusión<a class="headerlink" href="#conclusion" title="Link to this heading">#</a></h4>
+<p>El análisis evidencia que existen diferencias estructurales entre clases en términos de dimensiones espaciales. En particular, la clase NORMAL tiende a presentar imágenes de mayor tamaño en comparación con las otras categorías.</p>
+<p>Sin embargo, la variabilidad interna en cada clase y la presencia de outliers en todas ellas indican que la heterogeneidad estructural es una característica global del conjunto de datos y no exclusiva de una clase específica.</p>
+</section>
+</section>
+</section>
+<section id="analisis-de-intensidad-de-pixeles">
+<h2>2.6 Análisis de intensidad de píxeles<a class="headerlink" href="#analisis-de-intensidad-de-pixeles" title="Link to this heading">#</a></h2>
+<p>Con el objetivo de analizar las características básicas de luminosidad y contraste del conjunto de entrenamiento, calculamos la intensidad media de píxeles por imagen.</p>
+<p>La intensidad media permite evaluar si existen diferencias sistemáticas en la distribución de valores de gris entre imágenes y entre clases. Este análisis es relevante porque variaciones estructurales en brillo o contraste podrían influir en el aprendizaje del modelo.</p>
+<p>El cálculo se realiza sobre imágenes convertidas a escala de grises.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">intensidades</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="k">for</span> <span class="n">clase</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">train_path</span><span class="p">):</span>
+    <span class="n">class_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">train_path</span><span class="p">,</span> <span class="n">clase</span><span class="p">)</span>
+    
+    <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">class_path</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">file</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">class_path</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">file</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">endswith</span><span class="p">((</span><span class="s1">&#39;.png&#39;</span><span class="p">,</span> <span class="s1">&#39;.jpg&#39;</span><span class="p">,</span> <span class="s1">&#39;.jpeg&#39;</span><span class="p">)):</span>
+                
+                <span class="n">img_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">class_path</span><span class="p">,</span> <span class="n">file</span><span class="p">)</span>
+                
+                <span class="k">with</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">img_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">img</span><span class="p">:</span>
+                    <span class="n">img_gray</span> <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">&quot;L&quot;</span><span class="p">)</span>  <span class="c1"># Convertir a escala de grises</span>
+                    <span class="n">img_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">img_gray</span><span class="p">)</span>
+                
+                <span class="n">intensidad_media</span> <span class="o">=</span> <span class="n">img_array</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+                
+                <span class="n">intensidades</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+                    <span class="s2">&quot;Clase&quot;</span><span class="p">:</span> <span class="n">clase</span><span class="p">,</span>
+                    <span class="s2">&quot;Intensidad_Media&quot;</span><span class="p">:</span> <span class="n">intensidad_media</span>
+                <span class="p">})</span>
+
+<span class="n">df_int</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">intensidades</span><span class="p">)</span>
+
+<span class="n">df_int</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Clase</th>
+      <th>Intensidad_Media</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>BACTERIA</td>
+      <td>136.524819</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>BACTERIA</td>
+      <td>118.632596</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>BACTERIA</td>
+      <td>119.646408</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>BACTERIA</td>
+      <td>109.773028</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>BACTERIA</td>
+      <td>115.110979</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_int</span><span class="p">[</span><span class="s2">&quot;Intensidad_Media&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>count    5232.000000
+mean      122.994108
+std        18.541969
+min        60.690319
+25%       111.880548
+50%       122.854764
+75%       134.594230
+max       221.536623
+Name: Intensidad_Media, dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<section id="interpretacion-de-la-intensidad-media-global">
+<h3>Interpretación de la intensidad media global<a class="headerlink" href="#interpretacion-de-la-intensidad-media-global" title="Link to this heading">#</a></h3>
+<p>El conjunto de entrenamiento está compuesto por 5232 imágenes, y la intensidad media global de píxeles presenta un valor promedio de 122.99 en una escala de 0 a 255.</p>
+<p>La desviación estándar es de 18.54, lo que indica una dispersión moderada alrededor de la media. Esto sugiere que, en términos generales, las imágenes mantienen niveles de brillo relativamente consistentes, sin variaciones extremas sistemáticas en la mayoría de los casos.</p>
+<p>El valor mínimo observado es de 60.69, mientras que el máximo alcanza 221.54. La diferencia entre estos extremos evidencia la existencia de algunas imágenes considerablemente más oscuras o más claras que el promedio. Sin embargo, al observar los cuartiles (Q1 = 111.88, mediana = 122.85, Q3 = 134.59), se aprecia que el 50% central de las imágenes se concentra en un rango relativamente estrecho de intensidad.</p>
+<p>La cercanía entre la media (122.99) y la mediana (122.85) sugiere que la distribución global de intensidades no presenta un sesgo pronunciado.</p>
+<p>En conjunto, estos resultados indican que el dataset no exhibe variaciones extremas generalizadas en brillo, aunque existen casos particulares que podrían considerarse valores atípicos en términos de luminosidad.</p>
+</section>
+</section>
+<section id="distribucion-de-intensidad-media-por-clase">
+<h2>2.7 Distribución de intensidad media por clase<a class="headerlink" href="#distribucion-de-intensidad-media-por-clase" title="Link to this heading">#</a></h2>
+<p>Con el fin de evaluar si existen diferencias sistemáticas en la luminosidad entre las categorías diagnósticas, analizamos la distribución de la intensidad media de píxeles de forma estratificada por clase.</p>
+<p>Este análisis permite identificar posibles sesgos estructurales asociados al brillo de las imágenes, los cuales podrían influir en el aprendizaje del modelo si no se controlan adecuadamente.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="mi">6</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df_int</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">&quot;Clase&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;Intensidad_Media&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Distribución de Intensidad Media por Clase&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Intensidad Media (0–255)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Clase&quot;</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/35975473256b10214670dcdf9a5b52ea26d6ab2b11e31a259f054717d1f260dd.png" src="_images/35975473256b10214670dcdf9a5b52ea26d6ab2b11e31a259f054717d1f260dd.png" />
+</div>
+</div>
+<section id="interpretacion-de-la-distribucion-de-intensidad-media-por-clase">
+<h3>Interpretación de la distribución de intensidad media por clase<a class="headerlink" href="#interpretacion-de-la-distribucion-de-intensidad-media-por-clase" title="Link to this heading">#</a></h3>
+<p>El análisis estratificado por clase permite evaluar si existen diferencias sistemáticas en la luminosidad promedio de las imágenes.</p>
+<p>En términos generales, las tres clases presentan distribuciones relativamente similares en intensidad media. Las medianas de BACTERIA y NORMAL son cercanas entre sí, mientras que la clase VIRUS muestra una mediana ligeramente superior.</p>
+<p>Sin embargo, las diferencias observadas entre las medianas no son marcadamente pronunciadas. Las cajas (rango intercuartílico) presentan una superposición considerable entre las tres categorías, lo que sugiere que no existe una separación clara en términos de brillo promedio entre clases.</p>
+<p>Se observan valores atípicos en todas las categorías, tanto hacia intensidades más bajas como más altas. Esto indica que existen imágenes más oscuras o más claras dentro de cada clase, pero estas variaciones no parecen concentrarse exclusivamente en una categoría específica.</p>
+<p>En conjunto, los resultados sugieren que no existe un sesgo estructural fuerte asociado al brillo promedio de las imágenes entre clases. Por tanto, es poco probable que el modelo pueda discriminar categorías únicamente a partir de diferencias globales de intensidad.</p>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="01_Introduccion.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><strong>Contexto</strong></p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verificacion-estructural-de-las-imagenes">2.1 Verificación estructural de las imágenes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#observaciones">Observaciones</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#distribucion-de-clases-en-los-conjuntos-train-y-test">2.2 Distribución de clases en los conjuntos Train y Test</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Observaciones</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#visualizacion-comparativa-de-imagenes-por-clase-train">2.3 Visualización comparativa de imágenes por clase (Train)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-de-dimensiones-de-las-imagenes-train">2.4 Análisis de dimensiones de las imágenes (Train)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-de-resultados">Interpretación de resultados</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#variabilidad-en-la-altura-alto">Variabilidad en la altura (Alto)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#variabilidad-en-el-ancho-ancho">Variabilidad en el ancho (Ancho)</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#numero-de-tamanos-unicos">Número de tamaños únicos</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#distribucion-de-dimensiones-por-clase">2.5 Distribución de dimensiones por clase</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-de-la-distribucion-de-dimensiones-por-clase">Interpretación de la distribución de dimensiones por clase</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#altura">Altura</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#ancho">Ancho</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#conclusion">Conclusión</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-de-intensidad-de-pixeles">2.6 Análisis de intensidad de píxeles</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-de-la-intensidad-media-global">Interpretación de la intensidad media global</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#distribucion-de-intensidad-media-por-clase">2.7 Distribución de intensidad media por clase</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-de-la-distribucion-de-intensidad-media-por-clase">Interpretación de la distribución de intensidad media por clase</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Jupyter Book Community
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

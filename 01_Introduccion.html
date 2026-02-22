@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Contexto &#8212; My sample book</title>
+    <title>1. Contexto &#8212; My sample book</title>
   
   
   
@@ -62,6 +62,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = '01_Introduccion';</script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="2. Analisis exploratorio de datos" href="eda.html" />
     <link rel="prev" title="Clasificación Multiclase de Neumonía Pediátrica mediante Radiografías de Tórax utilizando Deep Learning" href="intro.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -181,7 +182,8 @@
             </li>
         </ul>
         <ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active"><a class="current reference internal" href="#"><strong>Contexto</strong></a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#"><strong>1. Contexto</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="eda.html"><strong>2. Analisis exploratorio de datos</strong></a></li>
 </ul>
 
     </div>
@@ -367,7 +369,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Contexto</h1>
+    <h1>1. Contexto</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -377,8 +379,8 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduccion"><strong>1 Introducción</strong></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#estado-del-arte"><strong>1.1 Estado del Arte</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduccion"><strong>1.1 Introducción</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#estado-del-arte"><strong>1.1.1 Estado del Arte</strong></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#formulacion-del-problema"><strong>2. Formulación del Problema</strong></a><ul class="nav section-nav flex-column">
@@ -402,15 +404,15 @@ document.write(`
                 <article class="bd-article">
                   
   <section class="tex2jax_ignore mathjax_ignore" id="contexto">
-<h1><strong>Contexto</strong><a class="headerlink" href="#contexto" title="Link to this heading">#</a></h1>
+<h1><strong>1. Contexto</strong><a class="headerlink" href="#contexto" title="Link to this heading">#</a></h1>
 <section id="introduccion">
-<h2><strong>1 Introducción</strong><a class="headerlink" href="#introduccion" title="Link to this heading">#</a></h2>
+<h2><strong>1.1 Introducción</strong><a class="headerlink" href="#introduccion" title="Link to this heading">#</a></h2>
 <p>La neumonía pediátrica continúa siendo una de las principales causas de morbilidad y mortalidad infantil a nivel mundial. Según organismos internacionales de salud, esta patología representa un problema significativo en países en desarrollo, donde el acceso a diagnóstico oportuno y tratamiento especializado puede ser limitado.</p>
 <p>Desde el punto de vista clínico, la diferenciación entre neumonía bacteriana y neumonía viral es crucial, dado que ambas requieren enfoques terapéuticos distintos. Mientras que la neumonía bacteriana suele requerir tratamiento antibiótico inmediato, la neumonía viral generalmente se maneja mediante tratamiento de soporte. Una clasificación incorrecta puede derivar en uso innecesario de antibióticos o en retrasos en la intervención adecuada.</p>
 <p>Las radiografías de tórax constituyen una herramienta diagnóstica fundamental para la detección y evaluación de esta enfermedad. Sin embargo, la interpretación de estas imágenes puede depender de la experiencia del especialista y de la disponibilidad de recursos médicos.</p>
 <p>En este contexto, los modelos de Deep Learning han demostrado un alto potencial en tareas de análisis automatizado de imágenes médicas, ofreciendo resultados competitivos en diferentes dominios clínicos.</p>
 <section id="estado-del-arte">
-<h3><strong>1.1 Estado del Arte</strong><a class="headerlink" href="#estado-del-arte" title="Link to this heading">#</a></h3>
+<h3><strong>1.1.1 Estado del Arte</strong><a class="headerlink" href="#estado-del-arte" title="Link to this heading">#</a></h3>
 <p>En los últimos años, las redes neuronales convolucionales (CNN) han demostrado un desempeño sobresaliente en tareas de clasificación de imágenes médicas, particularmente en el análisis automatizado de radiografías de tórax. El uso de técnicas de aprendizaje transferido ha permitido adaptar arquitecturas previamente entrenadas en grandes conjuntos de datos generales hacia dominios clínicos específicos, reduciendo la necesidad de volúmenes masivos de datos etiquetados.</p>
 <p>El conjunto de datos utilizado en este proyecto fue publicado por Kermany et al. <span id="id1">[<a class="reference internal" href="referencias_bibliograficas.html#id3" title="Daniel Kermany, Kang Zhang, and Michael Goldbaum. Large dataset of labeled optical coherence tomography (oct) and chest x-ray images. Mendeley Data, V3, 2018. doi:10.17632/rscbjbr9sj.3.">KZG18</a>]</span>, y ha sido empleado en investigaciones orientadas a la clasificación automática de patologías mediante imágenes médicas. En el estudio asociado <span id="id2">[<a class="reference internal" href="referencias_bibliograficas.html#id2" title="Daniel S. Kermany, Michael Goldbaum, Wenjia Cai, and others. Identifying medical diagnoses and treatable diseases by image-based deep learning. Cell, 172(5):1122–1131, 2018. doi:10.1016/j.cell.2018.02.010.">KGC+18</a>]</span>, los autores aplicaron técnicas de aprendizaje profundo para clasificar imágenes de tomografía de coherencia óptica (OCT) y radiografías de tórax pediátricas, reportando métricas elevadas de desempeño.</p>
 <p>En el caso específico de las radiografías de tórax, el problema fue abordado principalmente bajo esquemas de clasificación binaria, distinguiendo entre presencia y ausencia de neumonía, así como entre neumonía bacteriana y viral en análisis separados. Este enfoque simplifica el escenario de decisión, permitiendo evaluar el rendimiento del modelo en tareas de discriminación más acotadas.</p>
@@ -519,6 +521,15 @@ P(Y \mid X)
         <p class="prev-next-title"><strong>Clasificación Multiclase de Neumonía Pediátrica mediante Radiografías de Tórax utilizando Deep Learning</strong></p>
       </div>
     </a>
+    <a class="right-next"
+       href="eda.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><strong>2. Analisis exploratorio de datos</strong></p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
 </div>
                 </footer>
               
@@ -535,8 +546,8 @@ P(Y \mid X)
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduccion"><strong>1 Introducción</strong></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#estado-del-arte"><strong>1.1 Estado del Arte</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduccion"><strong>1.1 Introducción</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#estado-del-arte"><strong>1.1.1 Estado del Arte</strong></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#formulacion-del-problema"><strong>2. Formulación del Problema</strong></a><ul class="nav section-nav flex-column">
