@@ -184,6 +184,7 @@
         <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a class="current reference internal" href="#"><strong>1. Contexto</strong></a></li>
 <li class="toctree-l1"><a class="reference internal" href="eda.html"><strong>2. Analisis exploratorio de datos</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="Revision_literatura.html">3. Revisión de literatura y modelos candidatos</a></li>
 </ul>
 
     </div>
@@ -379,19 +380,19 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduccion"><strong>1.1 Introducción</strong></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#estado-del-arte"><strong>1.1.1 Estado del Arte</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduccion">1.1 Introducción</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#estado-del-arte">1.1.1 Estado del Arte</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#formulacion-del-problema"><strong>2. Formulación del Problema</strong></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#objetivos"><strong>2.1 Objetivos</strong></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#objetivo-general"><strong>2.1.1 Objetivo General</strong></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#objetivos-especificos"><strong>2.1.2 Objetivos Específicos</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#formulacion-del-problema">2. Formulación del Problema</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#objetivos">2.1 Objetivos</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#objetivo-general">2.1.1 Objetivo General</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#objetivos-especificos">2.1.2 Objetivos Específicos</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#descripcion-del-dataset"><strong>3. Descripción del Dataset</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#descripcion-del-dataset">3. Descripción del Dataset</a></li>
 </ul>
             </nav>
         </div>
@@ -413,13 +414,13 @@ document.write(`
 </figcaption>
 </figure>
 <section id="introduccion">
-<h2><strong>1.1 Introducción</strong><a class="headerlink" href="#introduccion" title="Link to this heading">#</a></h2>
+<h2>1.1 Introducción<a class="headerlink" href="#introduccion" title="Link to this heading">#</a></h2>
 <p>La neumonía pediátrica continúa siendo una de las principales causas de morbilidad y mortalidad infantil a nivel mundial. Según organismos internacionales de salud, esta patología representa un problema significativo en países en desarrollo, donde el acceso a diagnóstico oportuno y tratamiento especializado puede ser limitado.</p>
 <p>Desde el punto de vista clínico, la diferenciación entre neumonía bacteriana y neumonía viral es crucial, dado que ambas requieren enfoques terapéuticos distintos. Mientras que la neumonía bacteriana suele requerir tratamiento antibiótico inmediato, la neumonía viral generalmente se maneja mediante tratamiento de soporte. Una clasificación incorrecta puede derivar en uso innecesario de antibióticos o en retrasos en la intervención adecuada.</p>
 <p>Las radiografías de tórax constituyen una herramienta diagnóstica fundamental para la detección y evaluación de esta enfermedad. Sin embargo, la interpretación de estas imágenes puede depender de la experiencia del especialista y de la disponibilidad de recursos médicos.</p>
 <p>En este contexto, los modelos de Deep Learning han demostrado un alto potencial en tareas de análisis automatizado de imágenes médicas, ofreciendo resultados competitivos en diferentes dominios clínicos.</p>
 <section id="estado-del-arte">
-<h3><strong>1.1.1 Estado del Arte</strong><a class="headerlink" href="#estado-del-arte" title="Link to this heading">#</a></h3>
+<h3>1.1.1 Estado del Arte<a class="headerlink" href="#estado-del-arte" title="Link to this heading">#</a></h3>
 <p>En los últimos años, las redes neuronales convolucionales (CNN) han demostrado un desempeño sobresaliente en tareas de clasificación de imágenes médicas, particularmente en el análisis automatizado de radiografías de tórax. El uso de técnicas de aprendizaje transferido ha permitido adaptar arquitecturas previamente entrenadas en grandes conjuntos de datos generales hacia dominios clínicos específicos, reduciendo la necesidad de volúmenes masivos de datos etiquetados.</p>
 <p>El conjunto de datos utilizado en este proyecto fue publicado por Kermany et al. <span id="id1">[<a class="reference internal" href="referencias_bibliograficas.html#id3" title="Daniel Kermany, Kang Zhang, and Michael Goldbaum. Large dataset of labeled optical coherence tomography (oct) and chest x-ray images. Mendeley Data, V3, 2018. doi:10.17632/rscbjbr9sj.3.">KZG18</a>]</span>, y ha sido empleado en investigaciones orientadas a la clasificación automática de patologías mediante imágenes médicas. En el estudio asociado <span id="id2">[<a class="reference internal" href="referencias_bibliograficas.html#id2" title="Daniel S. Kermany, Michael Goldbaum, Wenjia Cai, and others. Identifying medical diagnoses and treatable diseases by image-based deep learning. Cell, 172(5):1122–1131, 2018. doi:10.1016/j.cell.2018.02.010.">KGC+18</a>]</span>, los autores aplicaron técnicas de aprendizaje profundo para clasificar imágenes de tomografía de coherencia óptica (OCT) y radiografías de tórax pediátricas, reportando métricas elevadas de desempeño.</p>
 <p>En el caso específico de las radiografías de tórax, el problema fue abordado principalmente bajo esquemas de clasificación binaria, distinguiendo entre presencia y ausencia de neumonía, así como entre neumonía bacteriana y viral en análisis separados. Este enfoque simplifica el escenario de decisión, permitiendo evaluar el rendimiento del modelo en tareas de discriminación más acotadas.</p>
@@ -428,7 +429,7 @@ document.write(`
 </section>
 </section>
 <section id="formulacion-del-problema">
-<h2><strong>2. Formulación del Problema</strong><a class="headerlink" href="#formulacion-del-problema" title="Link to this heading">#</a></h2>
+<h2>2. Formulación del Problema<a class="headerlink" href="#formulacion-del-problema" title="Link to this heading">#</a></h2>
 <p>Sea un conjunto de imágenes de radiografías de tórax pediátricas:</p>
 <div class="math notranslate nohighlight">
 \[
@@ -453,13 +454,13 @@ P(Y \mid X)
 <p>de manera que pueda discriminar entre patrones radiográficos normales, bacterianos y virales.</p>
 <p>El reto principal radica en la similitud visual que puede existir entre neumonía bacteriana y viral, así como en la variabilidad inherente a las imágenes médicas.</p>
 <section id="objetivos">
-<h3><strong>2.1 Objetivos</strong><a class="headerlink" href="#objetivos" title="Link to this heading">#</a></h3>
+<h3>2.1 Objetivos<a class="headerlink" href="#objetivos" title="Link to this heading">#</a></h3>
 <section id="objetivo-general">
-<h4><strong>2.1.1 Objetivo General</strong><a class="headerlink" href="#objetivo-general" title="Link to this heading">#</a></h4>
+<h4>2.1.1 Objetivo General<a class="headerlink" href="#objetivo-general" title="Link to this heading">#</a></h4>
 <p>Desarrollar y evaluar modelos de Deep Learning para la clasificación multiclase de neumonía pediátrica utilizando radiografías de tórax.</p>
 </section>
 <section id="objetivos-especificos">
-<h4><strong>2.1.2 Objetivos Específicos</strong><a class="headerlink" href="#objetivos-especificos" title="Link to this heading">#</a></h4>
+<h4>2.1.2 Objetivos Específicos<a class="headerlink" href="#objetivos-especificos" title="Link to this heading">#</a></h4>
 <ul class="simple">
 <li><p>Analizar las características del conjunto de datos mediante técnicas de exploración y visualización.</p></li>
 <li><p>Implementar un modelo base de clasificación multiclase.</p></li>
@@ -471,8 +472,9 @@ P(Y \mid X)
 </section>
 </section>
 <section id="descripcion-del-dataset">
-<h2><strong>3. Descripción del Dataset</strong><a class="headerlink" href="#descripcion-del-dataset" title="Link to this heading">#</a></h2>
-<p>El conjunto de datos empleado corresponde a una colección de radiografías de tórax pediátricas etiquetadas en tres categorías: imágenes normales, neumonía bacteriana y neumonía viral. Las imágenes se encuentran organizadas en particiones de entrenamiento y prueba previamente definidas.</p>
+<h2>3. Descripción del Dataset<a class="headerlink" href="#descripcion-del-dataset" title="Link to this heading">#</a></h2>
+<p>El conjunto de datos empleado en este estudio corresponde al dataset de radiografías de tórax pediátricas propuesto por Kermany et al. <span id="id3">[<a class="reference internal" href="referencias_bibliograficas.html#id2" title="Daniel S. Kermany, Michael Goldbaum, Wenjia Cai, and others. Identifying medical diagnoses and treatable diseases by image-based deep learning. Cell, 172(5):1122–1131, 2018. doi:10.1016/j.cell.2018.02.010.">KGC+18</a>]</span>, disponible públicamente a través de Mendeley Data <span id="id4">[<a class="reference internal" href="referencias_bibliograficas.html#id3" title="Daniel Kermany, Kang Zhang, and Michael Goldbaum. Large dataset of labeled optical coherence tomography (oct) and chest x-ray images. Mendeley Data, V3, 2018. doi:10.17632/rscbjbr9sj.3.">KZG18</a>]</span>. Este conjunto contiene imágenes etiquetadas en tres categorías: <strong>Normal</strong>, <strong>Neumonía Bacteriana</strong> y <strong>Neumonía Viral</strong>.</p>
+<p>Las imágenes se encuentran organizadas en particiones de entrenamiento y prueba previamente definidas, lo que permite realizar evaluaciones estandarizadas y comparables con estudios previos que han utilizado el mismo benchmark.</p>
 <p>La partición de entrenamiento contiene un total de 5232 imágenes distribuidas de la siguiente manera:</p>
 <ul class="simple">
 <li><p>Neumonía Bacteriana: 2538 imágenes</p></li>
@@ -485,7 +487,7 @@ P(Y \mid X)
 <li><p>Normal: 234 imágenes</p></li>
 <li><p>Neumonía Viral: 148 imágenes</p></li>
 </ul>
-<p>En términos globales, el dataset presenta un desbalance moderado entre clases, siendo la categoría de neumonía bacteriana la más representada. Esta característica será analizada con mayor detalle en la sección de Análisis Exploratorio de Datos (EDA), dado que puede influir en el comportamiento de los modelos de clasificación.</p>
+<p>En términos globales, el dataset presenta un desbalance moderado entre clases, siendo la categoría de neumonía bacteriana la más representada. Esta característica constituye un aspecto relevante desde el punto de vista metodológico, ya que puede influir en el comportamiento de los modelos de clasificación. El impacto del desbalance será analizado con mayor detalle en la sección de Análisis Exploratorio de Datos (EDA).</p>
 </section>
 </section>
 
@@ -553,19 +555,19 @@ P(Y \mid X)
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduccion"><strong>1.1 Introducción</strong></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#estado-del-arte"><strong>1.1.1 Estado del Arte</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduccion">1.1 Introducción</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#estado-del-arte">1.1.1 Estado del Arte</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#formulacion-del-problema"><strong>2. Formulación del Problema</strong></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#objetivos"><strong>2.1 Objetivos</strong></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#objetivo-general"><strong>2.1.1 Objetivo General</strong></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#objetivos-especificos"><strong>2.1.2 Objetivos Específicos</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#formulacion-del-problema">2. Formulación del Problema</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#objetivos">2.1 Objetivos</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#objetivo-general">2.1.1 Objetivo General</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#objetivos-especificos">2.1.2 Objetivos Específicos</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#descripcion-del-dataset"><strong>3. Descripción del Dataset</strong></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#descripcion-del-dataset">3. Descripción del Dataset</a></li>
 </ul>
   </nav></div>
 
